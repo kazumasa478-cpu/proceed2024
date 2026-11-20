@@ -23,7 +23,7 @@ from pdfeval import __version__
 ROOT = Path(__file__).resolve().parent
 INCLUDE = ["pdfeval", "sample", "tests", "config.json", "requirements.txt", "README.md"]
 LAUNCHERS = {
-    "win": ["setup.bat", "make_forms.bat", "run.bat"],
+    "win": ["ストレスチェック起動.bat", "はじめにお読みください_Windows.txt"],
     "mac": ["setup.command", "make_forms.command", "run.command", "動作確認.command",
             "setup.sh", "run.sh"],
 }
@@ -58,6 +58,9 @@ def build(offline: str | None, python_versions: list[str], target_os: str = "all
                  if target_os in ("all", os_name) for f in files]
     name = f"pdf-evaluation-system-{__version__}"
     out = ROOT / "dist" / f"{name}{suffix}.zip"
+    if target_os == "win":   # Windows版：展開すると分かりやすい名前のフォルダができるようにする
+        name = "ストレスチェック集計システム"
+        out = ROOT / "dist" / f"stresscheck_windows_v{__version__}{'_offline' if offline else ''}.zip"
     out.parent.mkdir(exist_ok=True)
 
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -65,7 +68,7 @@ def build(offline: str | None, python_versions: list[str], target_os: str = "all
             path = ROOT / entry
             files = [path] if path.is_file() else sorted(path.rglob("*"))
             for f in files:
-                if f.is_dir() or "__pycache__" in f.parts or f.name == "正解.json":
+                if f.is_dir() or "__pycache__" in f.parts or f.name == "正解.json" or f.suffix == ".command":
                     continue
                 arc = f"{name}/{f.relative_to(ROOT).as_posix()}"
                 data = f.read_bytes()
