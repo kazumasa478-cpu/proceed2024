@@ -215,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="pdfeval", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", nargs="?", default="run", choices=["run", "forms", "settings-list", "settings-set", "preview-report",
-                                 "groups-list", "groups-set"])
+                                 "groups-list", "groups-set", "roster-prepare"])
     parser.add_argument("--config", type=Path, default=BASE_DIR / "config.json")
     parser.add_argument("--base", type=Path, default=None,
                         help="名簿・inbox・output を置く基準フォルダ (既定: 設定ファイルと同じ場所)")
@@ -241,6 +241,11 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_settings(args.config, cfg, args.command[len("settings-"):], args.key, args.value)
     if args.command.startswith("groups-"):
         return cmd_groups(base, args.config, cfg, args.command[len("groups-"):], args.name, args.value)
+    if args.command == "roster-prepare":       # 名簿を開く前に「言語」の列を用意する
+        from .forms import ensure_language_column
+        if ensure_language_column(base / cfg["roster"]):
+            log.info("名簿に「言語」の列を追加しました")
+        return 0
     if args.command == "preview-report":
         return cmd_preview(base, cfg)
     return cmd_run(base, cfg)

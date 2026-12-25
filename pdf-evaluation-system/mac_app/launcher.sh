@@ -315,7 +315,13 @@ output フォルダの「集団分析結果_A4.pdf」です。
         dialog "集団分析を作成できませんでした。logs/app.log を確認してください。" >/dev/null
       fi ;;
     "$M_DEMO") demo ;;
-    "$M_ROSTER") open "$BASE/名簿.csv" ;;
+    "$M_ROSTER")
+      "$PY" -m pdfeval roster-prepare --config "$BASE/config.json" --base "$BASE" >>"$LOG" 2>&1
+      dialog "名簿.csv を開きます。
+・ID・氏名・所属を入れてください
+・外国人の方は、右端の「言語」の欄に ベトナム語・英語 などと入れると外国語版の調査票になります（日本人の方は空欄のまま）
+・保存するときは CSV 形式のまま上書き保存してください" >/dev/null
+      open "$BASE/名簿.csv" ;;
     "$M_CONFIG") settings_menu ;;
     "$M_INBOX") open "$BASE/inbox" ;;
     "$M_OUTPUT") mkdir -p "$BASE/output"; open "$BASE/output" ;;

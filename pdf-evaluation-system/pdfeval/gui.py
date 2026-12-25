@@ -301,9 +301,14 @@ class App:
 
     # ---------- 準備・設定 ----------
     def open_roster(self) -> None:
+        try:
+            from .forms import ensure_language_column
+            ensure_language_column(BASE / "名簿.csv")
+        except Exception:
+            pass
         messagebox.showinfo(TITLE, "名簿.csv を開きます。\n・1行目は「ID,氏名,所属」のままにしてください\n"
-                                   "・外国人の方は「言語」の列を足して、ベトナム語・英語などと入れると\n"
-                                   "　外国語版（厚生労働省の公式訳）の調査票になります（空欄は日本語版）\n"
+                                   "・外国人の方は、右端の「言語」の欄に ベトナム語・英語 などと入れると\n"
+                                   "　外国語版（厚生労働省の公式訳）の調査票になります（日本人の方は空欄）\n"
                                    "・Excel で保存するときは「CSV」形式のまま上書き保存してください")
         open_path(BASE / "名簿.csv")
 

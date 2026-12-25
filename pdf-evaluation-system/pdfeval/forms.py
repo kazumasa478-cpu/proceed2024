@@ -58,6 +58,40 @@ def read_roster(path: Path) -> list[Person]:
     return people
 
 
+def ensure_language_column(path: Path) -> bool:
+    """名簿に「言語」の列がなければ、右端に足す（外国語版の調査票を使う人だけ記入する欄）。足したら True。
+
+    文字コード（UTF-8／Shift_JIS）と改行はもとのまま保つ。
+    """
+    if not path.exists():
+        return False
+    raw = path.read_bytes()
+    for enc in ("utf-8-sig", "cp932"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        return False
+    rows = list(csv.reader(text.splitlines()))
+    if not rows or any(h.strip() in ("言語", "Language") for h in rows[0]):
+        return False
+    width = len(rows[0])
+    rows[0].append("言語")
+    for r in rows[1:]:
+        if r:
+            r.extend([""] * (width - len(r)) + [""])
+    import io
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator="\r\n" if "\r\n" in text else "\n").writerows(rows)
+    if enc == "cp932":
+        path.write_bytes(buf.getvalue().encode("cp932"))
+    else:
+        path.write_bytes(buf.getvalue().encode("utf-8-sig"))
+    return True
+
+
 def qr_payload(person_id: str, page: int, style: str = MARK_SHEET, lang: str = "ja") -> str:
     if lang != "ja":                        # 外国語版：形式と言語も入れる（例 SC57;E0001;1;C;en）
         return f"{QR_PREFIX};{person_id};{page};{style};{lang}"

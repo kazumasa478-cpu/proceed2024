@@ -65,6 +65,12 @@ class ForeignFormTest(unittest.TestCase):
             p.write_text("ID,氏名,所属,言語\nE1,山田,営業,クリンゴン語\n", encoding="utf-8-sig")
             with self.assertRaises(ValueError):
                 read_roster(p)
+            # 「名簿を開く」で「言語」の列が自動で足される（文字コードはそのまま）
+            from pdfeval.forms import ensure_language_column
+            p.write_bytes("ID,氏名,所属\r\nE1,山田,営業\r\n".encode("cp932"))
+            self.assertTrue(ensure_language_column(p))
+            self.assertEqual(p.read_bytes().decode("cp932"), "ID,氏名,所属,言語\r\nE1,山田,営業,\r\n")
+            self.assertFalse(ensure_language_column(p))
         self.assertEqual(resolve("ネパール"), "ne")
         self.assertEqual(resolve("日本語"), "ja")
 
