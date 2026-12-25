@@ -1,0 +1,113 @@
+{
+ "lang": "es",
+ "name_ja": "スペイン語",
+ "native": "Español",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html",
+ "render": "text",
+ "title": "Formulario de encuesta simple sobre estrés ocupacional (57 ítems)",
+ "instructions": {
+  "A": "Son las preguntas sobre su trabajo. Por favor marque con un círculo la más apropiada",
+  "B": "Sobre las preguntas de su condición en el último mes, favor de marcar con un círculo la más apropiada.",
+  "C": "Son preguntas sobre las personas que lo rodean. Por favor marque con un círculo el más apropiado.",
+  "D": "Nivel de satisfacción"
+ },
+ "options": {
+  "A": [
+   "Si",
+   "Algo así",
+   "No mucho",
+   "No"
+  ],
+  "B": [
+   "Casi nunca",
+   "A veces",
+   "Frecuentemente",
+   "Casi siempre"
+  ],
+  "C": [
+   "Muchísimo",
+   "Bastante",
+   "Un poco",
+   "Nada en absoluto"
+  ],
+  "D": [
+   "Satisfecho",
+   "Algo satisfecho",
+   "Algo insatisfecho",
+   "Insatisfecho"
+  ]
+ },
+ "groups": [
+  "¿Con cuanta libertad pueden hablar con las siguientes personas?",
+  "Cuando está con problemas, ¿Qué tanto se puede confiar en las siguientes personas?",
+  "¿Qué tan bien le escucharán las siguientes personas cuando pida consejo sobre asuntos personales?"
+ ],
+ "items": {
+  "A": [
+   "Tengo que hacer demasiado trabajo",
+   "No puedo terminar mi trabajo dentro de un horario",
+   "Tengo que trabajar con mucha intensidad",
+   "Se necesita poner mucha concentración",
+   "Es un trabajo difícil que se requiere alto grado de conocimientos y técnicas",
+   "Debo de pensar en el trabajo todo el tiempo durante el trabajo",
+   "Es un trabajo que requiere mucho trabajo físico",
+   "Puedo trabajar a mi propio ritmo",
+   "Puedo tomar decisiones en cuanto al orden y la manera de trabajar",
+   "En mi oficina puedo expresar mi opinión sobre la política de trabajo",
+   "Mis conocimientos y habilidades rara vez se utilizan en el trabajo",
+   "Existen discrepancia de opiniones dentro del departamento de trabajo.",
+   "Mi departamento y otros departamentos de la oficina no se llevan bien.",
+   "El ambiente de trabajo es amistoso",
+   "Mi entorno de trabajo no es bueno (por ejemplo, ruido, iluminación, temperatura, ventilación)",
+   "El contenido del trabajo encaja bien conmigo",
+   "Es un trabajo que vale la pena"
+  ],
+  "B": [
+   "Me siento con mucho ánimo",
+   "Estoy lleno de energía",
+   "Me siento con vida",
+   "Me siento enojado/a",
+   "Me siento frustrado/a por dentro",
+   "Estoy irritado/a",
+   "Siento un cansancio terrible.",
+   "Me siento agotado/a",
+   "Me siento con pereza",
+   "Me siento con desasosiego",
+   "Me siento preocupada/o",
+   "Me siento inquieto/a",
+   "Me siento melancólico/a",
+   "Siento pereza en hacer cualquier cosa",
+   "No puedo concentrarme en las cosas",
+   "No me siento alegre.",
+   "Me siento lleno de cosas en la mente que no puedo trabajar",
+   "Me siento triste",
+   "Siento náuseas",
+   "Me duele todas las partes del cuerpo",
+   "Siento la cabeza pesada y/o me duele la cabeza.",
+   "Siento duro el cuello y/o la espalda",
+   "Me duele la espalda inferior",
+   "Tengo la vista cansada",
+   "Siento palpitaciones y dificultad para respirar",
+   "Me siento mal del estómago y/o intestino",
+   "No tengo apetito",
+   "Tengo estreñimiento y/o diarrea",
+   "No puedo dormir bien"
+  ],
+  "C": [
+   "Jefe",
+   "Colega de trabajo.",
+   "Cónyuge, familia, amigos, etc.",
+   "Jefe",
+   "Colega de trabajo.",
+   "Cónyuge, familia, amigos, etc.",
+   "Jefe",
+   "Colega de trabajo.",
+   "Cónyuge, familia, amigos, etc."
+  ],
+  "D": [
+   "Estoy satisfecho con mi trabajo",
+   "Estoy satisfecho con mi vida familiar"
+  ]
+ }
+}

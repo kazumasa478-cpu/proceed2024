@@ -27,7 +27,8 @@ class PageRead:
     source_page: int                  # 元PDF内のページ番号(1始まり)
     person_id: str | None = None
     form_page: int | None = None
-    style: str = ""                   # "M"=マークシート形式 / "C"=旧形式（○で囲む）
+    style: str = ""                   # "M"=マークシート形式 / "C"=数字を○で囲む形式
+    lang: str = "ja"                  # 調査票の言語（"ja" 以外は外国語版のレイアウト）
     items: list[ItemRead] = field(default_factory=list)
     error: str = ""
 
@@ -100,11 +101,20 @@ def _read_qr(img: np.ndarray) -> tuple[str, int] | None:
     x, y, s = L.QR_BOX
     pad = 6
     crop = img[int((y - pad) * PX):int((y + s + pad) * PX), int((x - pad) * PX):int((x + s + pad) * PX)]
-    detector = cv2.QRCodeDetector()
-    for candidate in (crop, cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)):
-        text, _, _ = detector.detectAndDecode(candidate)
-        if text and (parsed := parse_qr(text)):
-            return parsed
+    detectors = [cv2.QRCodeDetector()]
+    if hasattr(cv2, "QRCodeDetectorAruco"):          # もう1つの読取方式（標準方式で読めないことがあるため）
+        detectors.append(cv2.QRCodeDetectorAruco())
+    binary = cv2.threshold(crop, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
+    candidates = (crop, cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC),
+                  cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC), binary)
+    for detector in detectors:
+        for candidate in candidates:
+            try:
+                text, _, _ = detector.detectAndDecode(candidate)
+            except cv2.error:
+                continue
+            if text and (parsed := parse_qr(text)):
+                return parsed
     return None
 
 
@@ -137,7 +147,7 @@ def _read_bubbles(img: np.ndarray, page: L.Page, cfg: dict) -> list[ItemRead]:
         cy = int(round((row.y + row.h / 2) * PX))
         raw = []
         for k in range(1, 5):
-            cx = int(round(L.option_center_x(k) * PX))
+            cx = int(round(page.geo.option_center_x(k) * PX))
             region = ink[cy - h:cy + h + 1, cx - w:cx + w + 1]
             raw.append(100.0 * region[mask].mean())
         base = min(raw)
@@ -151,13 +161,13 @@ def _read_items(img: np.ndarray, page: L.Page, cfg: dict) -> list[ItemRead]:
     min_ink = cfg.get("min_mark_percent", 2.0)
     sure_ink = cfg.get("sure_mark_percent", 3.0)
     ratio = cfg.get("ambiguous_ratio", 0.5)
-    half_w = (L.OPT_W / 2 - 0.8) * PX
+    half_w = (page.geo.opt_w / 2 - 0.8) * PX
     results = []
     for row in page.rows:
         y0, y1 = int((row.y + 0.3) * PX), int((row.y + row.h - 0.3) * PX)
         raw = []
         for k in range(1, 5):
-            cx = L.option_center_x(k) * PX
+            cx = page.geo.option_center_x(k) * PX
             region = ink[y0:y1, int(cx - half_w):int(cx + half_w)]
             raw.append(100.0 * region.mean())
         base = min(raw)                       # 印刷された数字の分を差し引く
@@ -181,8 +191,8 @@ def read_page(gray: np.ndarray, source_page: int, cfg: dict) -> PageRead:
         qr = _read_qr(img)
         if qr is None:
             continue
-        result.person_id, result.form_page, result.style = qr
-        page = next((p for p in L.LAYOUT if p.number == result.form_page), None)
+        result.person_id, result.form_page, result.style, result.lang = qr
+        page = next((p for p in L.layout_for(result.lang) if p.number == result.form_page), None)
         if page is None:
             result.error = f"ページ番号 {result.form_page} が不正です"
             return result

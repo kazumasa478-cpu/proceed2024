@@ -1,0 +1,113 @@
+{
+ "lang": "pt",
+ "name_ja": "ポルトガル語",
+ "native": "Português",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html",
+ "render": "text",
+ "title": "Questionário Simplificado de Estresse Ocupacional (57 perguntas)",
+ "instructions": {
+  "A": "A) Perguntas sobre o seu trabalho. Assinale com 〇 (círculo) no número que mais se aproxima de como você se sente.",
+  "B": "B) Perguntas sobre a sua situação. Por favor, responda tendo em mente a sua situação no último mês para responder as questões. Assinale com 〇 (círculo) no número que mais se aproxima de como você se sente.",
+  "C": "C) Pergunstas sobre as pessoas ao seu arredor. Assinale com 〇 (círculo) no número que mais se aproxima de como você se sente.",
+  "D": "D) Perguntas sobre o seu nível de satisfação"
+ },
+ "options": {
+  "A": [
+   "SIM",
+   "SIM em parte",
+   "NÃO em parte",
+   "NÃO"
+  ],
+  "B": [
+   "Raramente",
+   "Às Vezes",
+   "Frequentemente",
+   "Quase Sempre"
+  ],
+  "C": [
+   "Completamente",
+   "Muito",
+   "Pouco",
+   "Nada"
+  ],
+  "D": [
+   "SATISFEITO",
+   "SATISFEITO em parte",
+   "INSATISFEITO em parte",
+   "INSATISFEITO"
+  ]
+ },
+ "groups": [
+  "Até que ponto você se sente à vontade para falar com as seguintes pessoas?",
+  "Até que ponto você pode contar com as seguintes pessoas quando está precisando de ajuda?",
+  "Até que ponto as seguintes pessoas prestariam atenção quando você pedir concelhos sobre o seu problema particular?"
+ ],
+ "items": {
+  "A": [
+   "Tenho que executar tarefas de quantidade excessiva",
+   "Não consigo terminar as tarefas dentro do tempo determinado",
+   "Tenho que trabalhar com toda a dedicação",
+   "O meu trabalho exige muita concentração",
+   "Minhas tarefas são difíceis e exige conhecimentos e capacidades de alto nível",
+   "Tenho que sempre estar pensando no trabalho durante o expediente",
+   "O meu trabalho exige muito movimento do corpo",
+   "Tenho flexibilidade para determinar o meu rítimo de trabalho",
+   "Tenho autonomia para realizar as tarefas na ordem ou na maneira como julgo melhor",
+   "Tenho liberdade para opinar e influenciar na política do trabalho",
+   "Poucas vezes preciso da capacidade e conhecimento que tenho para executar a minha tarefa",
+   "Há discordância de ideias entre funcionários na minha divisão",
+   "Existe dificuldade na comunicação entre a minha divisão e as outras divisões por não se darem bem",
+   "O meu trabalho é de ambiente amigável",
+   "O ambiente do meu trabalho não é adequado (em termos de barulho, iluminação, umidade, ventilação, etc.)",
+   "Me indentifico com o conteúdo do trabalho que faço",
+   "Meu trabalho é gratificante"
+  ],
+  "B": [
+   "Sensação de muita energia",
+   "Sensação de estar bastante animado",
+   "Sensação de estar cheio de vida",
+   "Sensação de raiva",
+   "Zangado por dentro",
+   "Irritação",
+   "Muito cansado",
+   "Desgaste físico extremo",
+   "Corpo mole",
+   "Estar tenso",
+   "Ansiedade",
+   "Inquietação",
+   "Se sentir deprimido",
+   "Preguiça para tudo",
+   "Falta de atenção",
+   "Falta de ânimo",
+   "Falta de concentração para trabalhar bem",
+   "Tristeza",
+   "Tontura",
+   "Dor nas articulações",
+   "Dor de cabeça ou sentir a cabeça pesada",
+   "Dor (tensão) no pescoço ou ombro",
+   "Dor nas costas",
+   "Fadiga ocular (vista cansada)",
+   "Palpitações no coração ou falta de ar",
+   "Distúrbios digestivos",
+   "Falta de apetite",
+   "Prisão de ventre ou diarreia",
+   "Falta de sono"
+  ],
+  "C": [
+   "Chefe",
+   "Colega de trabalho",
+   "Cônjuge, familiares, amigos, etc.",
+   "Chefe",
+   "Colega de trabalho",
+   "Cônjuge, familiares, amigos, etc.",
+   "Chefe",
+   "Colega de trabalho",
+   "Cônjuge, familiares, amigos, etc."
+  ],
+  "D": [
+   "Nível de satisfação ao trabalho",
+   "Nível de satisfação com a vida familiar"
+  ]
+ }
+}

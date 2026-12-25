@@ -1,0 +1,8 @@
+{
+ "lang": "my",
+ "name_ja": "ミャンマー語",
+ "native": "မြန်မာဘာသာ",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html （PDF版。文字コードが Zawgyi のため、表の枠ごとに切り抜いた画像を使う）",
+ "render": "image"
+}

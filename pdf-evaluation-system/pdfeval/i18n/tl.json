@@ -1,0 +1,113 @@
+{
+ "lang": "tl",
+ "name_ja": "タガログ語",
+ "native": "Tagalog",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html",
+ "render": "text",
+ "title": "Simpleng palatanungan para sa Stress na mula sa Trabaho (57 Item)",
+ "instructions": {
+  "A": "Ang mga sumusunod ay tungkol sa inyong trabaho. Markahan ang pinaka-angkop para sa iyo.",
+  "B": "Ang mga sumusunod ay tungkol sa iyong kondisyon sa kamakailang 1 buwan. Markahan ang pinaka-angkop para sa iyo.",
+  "C": "Ang mga sumusunod ay tungkol sa mga taong nakapaligid sa iyo. Markahan ang pinaka-angkop para sa iyo.",
+  "D": "Ang sumusunod ay tungkol sa iyong kasiyahan. Markahan ang pinaka-angkop para sa iyo."
+ },
+ "options": {
+  "A": [
+   "Oo",
+   "Medyo oo",
+   "Hindi masyado",
+   "Hindi"
+  ],
+  "B": [
+   "Halos wala",
+   "Mayroon paminsan-minsan",
+   "Madalas mayroon",
+   "Mayroon halos palagi"
+  ],
+  "C": [
+   "Labis",
+   "Medyo",
+   "Hindi masyado",
+   "Hndi talaga"
+  ],
+  "D": [
+   "Nasisiyahan",
+   "Medyo nasisiyahan",
+   "Medyo hindi nasisiyahan",
+   "Hindi nasisiyahan"
+  ]
+ },
+ "groups": [
+  "Gaano kadali para sa iyo na makipag-usap sa sumusunod na mga tao?",
+  "Kapag may problema ka, makakaasa ka ba ng tulong mula sa sumusunod?",
+  "Kung hihiling ka ng payo para sa iyong personal na problema, makakaasa ka bang mabigyan ng payo ng sumusunod?"
+ ],
+ "items": {
+  "A": [
+   "Napakarami kong trabahong kailangang gawin",
+   "Hindi ko natatapos ang trabaho sa loob ng nakatakdang oras",
+   "Kailangan kong magtrabaho nang maigi",
+   "Kinakailangang talagang magtuon ako ng pansin",
+   "Mahirap ito na trabaho na nangangailangan ng mataas na antas ng kaalaman at teknolohiya",
+   "Kailangan palaging mag-isip tungkol sa trabaho sa mga oras ng trabaho",
+   "Ito ay isang trabahong masyadong ginagamit ang katawan",
+   "Maaari akong magtrabaho sa sarili kong bilis",
+   "Posible kong pasyahan sa aking sarili ang pagkakasunud-sunod at paraan sa pagsagawa ng trabaho",
+   "Maaari kong sabihin ang sarili kong opinion tungkol sa mga patakaran sa trabaho sa lugar na pinagtatrabahuhan ko",
+   "Kaunti lang ang gamit ng aking kasanayan at kaalaman sa aking trabaho",
+   "Mayroong salungatan ng opinyon sa loob ng aking departamento sa trabaho",
+   "Hindi nagkakasundo ang aking departamento sa mga ibang departamento ng kompanya",
+   "Palakaibigan at mababait ang mga tao sa lugar na pinagtatrabahunah ko",
+   "Hindi mabuti ang kapaligiran sa trabaho (ingay, liwanag, temperatura, bentilasyon, atbp.) ng lugar na pinagtatrabahuhan ko",
+   "Angkop sa akin ang mga pinagagawa sa akin sa trabaho ko",
+   "Nagbibigay kasiyahan sa akin ang trabahong ito"
+  ],
+  "B": [
+   "Maliksi ang aking pakiramdam",
+   "Puno ako ng sigla",
+   "Pakiramdam ko na puno ako sa buhay",
+   "Nakaramdamako ng galit",
+   "May galit sa akin kalooban",
+   "Naiirita ako",
+   "Labis ang nararamdaman kong pagod",
+   "Hapong -hapo ako",
+   "Matamlay",
+   "Masyadong tensyonado ang aking isip",
+   "Balisa ako",
+   "Hndi ako mapakali",
+   "May deperesyon ako",
+   "Ang lahat ng bagay na ginagawa ko ay magulo at nakaka-abala sa akin",
+   "Hndi ako makapagtuon ng pansin sa mga bagay-bagay",
+   "Nalulumbay ako",
+   "Hindi ako makapagtuon ng pansin sa aking trabaho",
+   "Nakaramdam ako ng pagkalungkot",
+   "Nakaramdam ako ng pagkahilo",
+   "May pananakit sa aking mga kasukasuan",
+   "Mabigat at masakit ang aking ulo",
+   "Naninigas ang aking leeg at balikat",
+   "Masakit ang aking likod",
+   "Pagod ang aking mga mata",
+   "May palpitasyon ako at kinakapos ang aking hininga",
+   "Masama ang kondisyon ng aking tiyan",
+   "Wala akong ganang kumain",
+   "May pagtitibi o pagtatae ako",
+   "Hindi sapat ang aking tulog"
+  ],
+  "C": [
+   "Amo o Manager",
+   "Mga kasamahan sa trabaho",
+   "Asawa, pamilya, kamag-anak, kaibigan, atbp",
+   "Amo o Manager",
+   "Mga kasamahan sa trabaho",
+   "Asawa, pamilya, kamag-anak, kaibigan, atbp",
+   "Amo o Manager",
+   "Mga kasamahan sa trabaho",
+   "Asawa, pamilya, kamag-anak, kaibigan, atbp"
+  ],
+  "D": [
+   "Nasisiyahan ako sa aking trabaho",
+   "Nasisiyahan ako sa pamumuhay kasama ng aking pamilya"
+  ]
+ }
+}

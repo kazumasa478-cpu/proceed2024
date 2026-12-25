@@ -27,6 +27,7 @@ class Person:
     id: str
     name: str
     dept: str = ""
+    lang: str = "ja"        # 調査票の言語（"ja" 以外は外国語版）
 
 
 def read_roster(path: Path) -> list[Person]:
@@ -44,7 +45,12 @@ def read_roster(path: Path) -> list[Person]:
     for row in csv.DictReader(text.splitlines()):
         row = {k.strip(): (v or "").strip() for k, v in row.items() if k}
         if row.get("ID") and row.get("氏名"):
-            people.append(Person(row["ID"], row["氏名"], row.get("所属", "")))
+            from .i18n import resolve
+            try:
+                lang = resolve(row.get("言語", "") or row.get("Language", ""))
+            except ValueError as e:
+                raise ValueError(f"名簿の {row['ID']} {row['氏名']}：{e}")
+            people.append(Person(row["ID"], row["氏名"], row.get("所属", ""), lang))
     ids = [p.id for p in people]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
@@ -52,16 +58,19 @@ def read_roster(path: Path) -> list[Person]:
     return people
 
 
-def qr_payload(person_id: str, page: int, style: str = MARK_SHEET) -> str:
+def qr_payload(person_id: str, page: int, style: str = MARK_SHEET, lang: str = "ja") -> str:
+    if lang != "ja":                        # 外国語版：形式と言語も入れる（例 SC57;E0001;1;C;en）
+        return f"{QR_PREFIX};{person_id};{page};{style};{lang}"
     return f"{QR_PREFIX};{person_id};{page}" + (f";{style}" if style == MARK_SHEET else "")
 
 
-def parse_qr(payload: str) -> tuple[str, int, str] | None:
-    """(ID, ページ, 形式) を返す。形式は "M"=マークシート、"C"=旧形式（○で囲む）。"""
+def parse_qr(payload: str) -> tuple[str, int, str, str] | None:
+    """(ID, ページ, 形式, 言語) を返す。形式は "M"=マークシート、"C"=数字を○で囲む。言語は "ja" など。"""
     parts = payload.split(";")
-    if len(parts) in (3, 4) and parts[0] == QR_PREFIX and parts[2].isdigit():
-        style = MARK_SHEET if len(parts) == 4 and parts[3] == MARK_SHEET else "C"
-        return parts[1], int(parts[2]), style
+    if len(parts) in (3, 4, 5) and parts[0] == QR_PREFIX and parts[2].isdigit():
+        style = MARK_SHEET if len(parts) >= 4 and parts[3] == MARK_SHEET else "C"
+        lang = parts[4] if len(parts) == 5 and parts[4] else "ja"
+        return parts[1], int(parts[2]), style, lang
     return None
 
 
@@ -102,12 +111,13 @@ class _Canvas:
 
 
 def _draw_markers_and_qr(cv: _Canvas, person: Person, page: int, n_pages: int, style: str) -> None:
+    lang = getattr(person, "lang", "ja") or "ja"
     for cx, cy in L.marker_centers():
         h = L.MARKER / 2
         cv.c.setFillGray(0)
         cv.rect(cx - h, cy - h, L.MARKER, L.MARKER, fill=True, fill_gray=0)
     x, y, size = L.QR_BOX
-    widget = QrCodeWidget(qr_payload(person.id, page, style), barLevel="M")
+    widget = QrCodeWidget(qr_payload(person.id, page, style, lang), barLevel="M")
     b = widget.getBounds()
     d = Drawing(size * mm, size * mm,
                 transform=[size * mm / (b[2] - b[0]), 0, 0, size * mm / (b[3] - b[1]), 0, 0])
@@ -204,7 +214,66 @@ def _draw_blocks(cv: _Canvas, page: L.Page, style: str = MARK_SHEET) -> None:
                     cv.text(L.option_center_x(k), b.y + 4.3, ZEN[k - 1], size=10, center=True, gray=0.5)
 
 
+def _img(cv: _Canvas, lang: str, key: str, x: float, y: float, w: float, h: float) -> None:
+    """外国語の文言画像を、枠（mm・左上基準）に合わせて描く。"""
+    from .i18n import image
+    cv.c.drawImage(str(image(lang, key)), x * mm, cv.y(y + h), w * mm, h * mm, mask="auto")
+
+
+def _draw_form_foreign(c: canvas.Canvas, person: Person) -> None:
+    """外国語版（厚生労働省の公式訳）。答え方は公式の説明どおり「数字を○で囲む」（チェックでも読める）。"""
+    from .i18n import name_ja
+    lang, geo, layout = person.lang, L.FOREIGN, L.LAYOUT_FOREIGN
+    style = "C"
+    n_pages = len(layout)
+    right = geo.opt_x0 + 4 * geo.opt_w
+    group_texts = [g for _, g in SECTION_BY_KEY["C"].groups]
+    for page in layout:
+        cv = _Canvas(c)
+        _draw_markers_and_qr(cv, person, page.number, n_pages, style)
+        if page.number == 1:
+            _img(cv, lang, "title", L.LEFT, 16.0, 140.0, 9.0)
+            cv.text(L.LEFT, 29.0, f"職業性ストレス簡易調査票（57項目）{name_ja(lang)}版（厚生労働省）", size=7.5, gray=0.35)
+            top, h, label_w, w = 31.0, 6.5, 30.0, 140.0
+            rows = [("ID", person.id), ("氏名 Name", person.name), ("所属 Department", person.dept),
+                    ("記入日 Date", "　　　　/　　　/")]
+            for i, (label, value) in enumerate(rows):
+                y = top + i * h
+                cv.rect(L.LEFT, y, label_w, h, fill_gray=0.92)
+                cv.rect(L.LEFT + label_w, y, w - label_w, h)
+                cv.fit_text(L.LEFT + 1.5, y + 4.6, label, label_w - 2.5, size=8.5)
+                cv.text(L.LEFT + label_w + 3, y + 4.6, value, size=10)
+        else:
+            cv.text(L.LEFT, 26, f"職業性ストレス簡易調査票（57項目）{name_ja(lang)}版（つづき）", size=11)
+            cv.text(L.LEFT, 34, f"ID：{person.id}　　氏名：{person.name}", size=10)
+        for b in page.blocks:
+            if b.kind == "section":
+                _img(cv, lang, f"inst_{b.section}", L.LEFT, b.y + 0.5, 174.0, geo.sec_title_h - 1.5)
+            elif b.kind == "colhead":
+                cv.rect(L.LEFT, b.y, right - L.LEFT, b.h, fill_gray=0.9)
+                cv.text(L.LEFT + L.NO_W / 2, b.y + b.h / 2 + 1, "No.", size=8, center=True)
+                cv.text(geo.text_x0 + 1, b.y + b.h / 2 + 1, b.section, size=9)
+                for k in range(1, 5):
+                    x0 = geo.option_center_x(k) - geo.opt_w / 2
+                    cv.line(x0, b.y, x0, b.y + b.h, gray=0.5, width=0.3)
+                    _img(cv, lang, f"opt_{b.section}_{k}", x0 + 0.75, b.y + 0.75, geo.opt_w - 1.5, geo.col_head_h - 1.5)
+            elif b.kind == "group":
+                gi = group_texts.index(b.text) + 1
+                _img(cv, lang, f"group_{gi}", L.LEFT + 1, b.y + 0.6, 174.0, geo.group_h - 1.2)
+            else:
+                cv.line(L.LEFT, b.y + b.h, right, b.y + b.h, gray=0.6, width=0.3)
+                cv.text(L.LEFT + L.NO_W / 2, b.y + b.h / 2 + 1.3, str(b.no), size=9, center=True)
+                _img(cv, lang, f"item_{b.item}", geo.text_x0, b.y + 0.5, geo.text_w, geo.row_h - 1.0)
+                for k in range(1, 5):
+                    # 数字は薄めの灰色（記入した○やチェックだけが濃く写るように）
+                    cv.text(geo.option_center_x(k), b.y + b.h / 2 + 1.5, ZEN[k - 1], size=11, center=True, gray=0.55)
+        c.showPage()
+
+
 def draw_form(c: canvas.Canvas, person: Person, style: str = MARK_SHEET) -> None:
+    if getattr(person, "lang", "ja") not in ("", "ja"):
+        _draw_form_foreign(c, person)
+        return
     n_pages = len(L.LAYOUT)
     for page in L.LAYOUT:
         cv = _Canvas(c)

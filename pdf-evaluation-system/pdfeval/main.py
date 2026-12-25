@@ -98,7 +98,7 @@ def cmd_preview(base: Path, cfg: dict) -> int:
 def _roster(base: Path, cfg: dict) -> dict[str, Person]:
     path = base / cfg["roster"]
     if not path.exists():
-        raise SystemExit(f"名簿が見つかりません: {path}（列: ID,氏名,所属 のCSV）")
+        raise SystemExit(f"名簿が見つかりません: {path}（列: ID,氏名,所属,言語 のCSV。言語は外国語版を使う人だけ）")
     return {p.id: p for p in read_roster(path)}
 
 
@@ -106,7 +106,12 @@ def cmd_forms(base: Path, cfg: dict, separate: bool) -> int:
     people = list(_roster(base, cfg).values())
     for path in make_forms(people, base / cfg["forms_dir"], combined=not separate):
         log.info("調査票を作成: %s", path.relative_to(base))
-    log.info("%d名分。両面印刷せず片面で印刷してください（1人2枚）。", len(people))
+    from collections import Counter
+    from .i18n import name_ja
+    langs = Counter(p.lang for p in people)
+    detail = "、".join(f"{name_ja(k)}{n}名" for k, n in sorted(langs.items(), key=lambda kv: kv[0] != "ja"))
+    pages = "1人2枚" if set(langs) == {"ja"} else "日本語版は1人2枚、外国語版は1人3枚"
+    log.info("%d名分（%s）。両面印刷せず片面で印刷してください（%s）。", len(people), detail, pages)
     return 0
 
 

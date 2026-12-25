@@ -1,0 +1,113 @@
+{
+ "lang": "id",
+ "name_ja": "インドネシア語",
+ "native": "Bahasa Indonesia",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html",
+ "render": "text",
+ "title": "インドネシア語版職業性ストレス簡易調査票",
+ "instructions": {
+  "A": "Berilah tanda cek✔ pada jawaban yang paling sesuai berkenaan dengan pekerjaan Anda saat ini.",
+  "B": "Berilah tanda cek✔ pada jawaban yang paling sesuai berkenaan dengan kondisi kesehatan Anda dalam satu bulan terakhir.",
+  "C": "Berilah tanda cek✔ pada jawaban yang paling sesuai berkenaan dengan orang-orang di sekitar Anda saat ini..",
+  "D": "Berilah tanda cek✔ pada jawaban yang paling sesuai pertanyaan megenai tingkat kepuasan.."
+ },
+ "options": {
+  "A": [
+   "Sangat Setuju",
+   "Cukup Setuju",
+   "Kurang Setuju",
+   "Sangat Tidak Setuju"
+  ],
+  "B": [
+   "Hanpir tidak ada",
+   "Kadang-kadang",
+   "Sering",
+   "Hampir selalu"
+  ],
+  "C": [
+   "Sangat",
+   "Cukup",
+   "Agak",
+   "Sama sekali tidak"
+  ],
+  "D": [
+   "Puas",
+   "Cukup puas",
+   "Agak tidak puas",
+   "Tidak puas"
+  ]
+ },
+ "groups": [
+  "Seberapa mudahkah Anda dapat berbicara dengan orang-orang berikut?",
+  "Saat Anda dalam kesulitan, seberapa besar Anda dapat mengandalkan orang-orang berikut ini?",
+  "Bila Anda bertanya mengenai masalah pribadi Anda, seberapa besar orang-orang ini mau mendengarkan masalah Anda?"
+ ],
+ "items": {
+  "A": [
+   "Saya harus mengerjakan banyak pekerjaan dalam peran saya dan uraian tugas saya",
+   "Saya tidak dapat menyelesaikan pekerjaan pada waktu yang ditentukan",
+   "Saya harus bekerja keras semampu saya",
+   "Saya harus memperhatikan pekerjaan saya dengan seksama dan hati-hati",
+   "Pekerjaan saya sulit sehingga memerlukan pengetahuan serta teknik yang tinggi",
+   "Saya harus terus-menerus memikirkan pekerjaan saya selama jam kerja",
+   "Ini adalah pekerjaan yang sangat menggunakan fisik",
+   "Saya dapat bekerja dengan kemampuan (kecepatan kerja) saya sendiri",
+   "Saya dapat memutuskan urutan dan cara kerja sendiri",
+   "Saya dapat mencerminkan pendapat saya tentang kebijakan kerja di tempat kerja",
+   "Kemampuan dan keterampilan saya jarang digunakan dalam pekerjaan saya",
+   "Terdapat perbedaan pendapat dalam departemen",
+   "Departemen saya tidak bersinergi dengan baik dengan departemen lain",
+   "Saya memiliki tempat kerja dengan suasana yang bersahabat",
+   "Lingkungan tempat kerja saya tidak baik (contoh: suara berisik, penerangan, temperatur, ventilasi udara, dll)",
+   "Saya cocok dengan pekerjaan saya",
+   "Pekerjaan saya membangkitkan semangat saya untuk bekerja"
+  ],
+  "B": [
+   "Saya merasa sangat aktif",
+   "Saya merasa sangat berenergi",
+   "Saya merasa sangat bergairah",
+   "Saya merasa marah",
+   "Saya merasa kesal di dalam hati",
+   "Saya merasa jengkel",
+   "Saya merasa sangat lelah",
+   "Saya merasa kehabisan tenaga",
+   "Saya merasa lesu",
+   "Saya merasa tegang",
+   "Saya merasa khawatir atau tidak aman",
+   "Saya merasa tidak tenang",
+   "Saya merasa murung",
+   "Saya merasa malas untuk melakukan apa pun",
+   "Saya tidak bisa berkonsentrasi",
+   "Saya merasa tidak gembira",
+   "Saya tidak bisa berkonsentrasi dalam pekerjaan",
+   "Saya merasa sedih",
+   "Saya merasa pening",
+   "Saya merasa pegal linu dan nyeri sendi",
+   "Saya merasa kepala terasa berat atau sakit kepala",
+   "Leher dan pundak saya terasa kaku",
+   "Saya merasa punggung dan pinggang saya sakit",
+   "Saya merasa mata saya lelah",
+   "Jantung saya berdebar dan merasa sesak napas",
+   "Saya merasa kondisi pencernaan saya tidak baik",
+   "Saya tidak memiliki nafsu makan",
+   "Saya mengalami sembelit dan/atau diare",
+   "Sulit tidur atau tidak bisa tidur nyenyak"
+  ],
+  "C": [
+   "Atasan",
+   "Rekan kerja",
+   "Pasangan, keluarga, teman, dan lain-lain.",
+   "Atasan",
+   "Rekan kerja",
+   "Pasangan, keluarga, teman, dan lain-lain.",
+   "Atasan",
+   "Rekan kerja",
+   "Pasangan, keluarga, teman, dan lain-lain."
+  ],
+  "D": [
+   "Saya puas dengan pekerjaan saya",
+   "Saya puas dengan kehidupan keluarga saya"
+  ]
+ }
+}

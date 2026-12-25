@@ -1,0 +1,113 @@
+{
+ "lang": "vi",
+ "name_ja": "ベトナム語",
+ "native": "Tiếng Việt",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html",
+ "render": "text",
+ "title": "PHIẾU KHẢO SÁT ĐƠN GIẢN VỀ CĂNG THẲNG NGHỀ NGHIỆP",
+ "instructions": {
+  "A": "Xin hỏi về công việc của bạn. Hãy khoanh tròn vào mức độ lựa chọn đúng nhất.",
+  "B": "Xin hỏi về tình trạng của bạn trong 1 tháng gần đây. Hãy khoanh tròn vào mức độ lựa chọn đúng nhất.",
+  "C": "Xin hỏi về những người xung quanh bạn. Hãy khoanh tròn vào mức độ lựa chọn đúng nhất.",
+  "D": "Về mức độ hài lòng"
+ },
+ "options": {
+  "A": [
+   "Đúng vậy",
+   "Gần đúng vậy",
+   "Không đúng lắm",
+   "Không đúng"
+  ],
+  "B": [
+   "Hầu như không có",
+   "Thỉnh thoảng có",
+   "Thường xuyên có",
+   "Hầu như lúc nào cũng có"
+  ],
+  "C": [
+   "Rất nhiều",
+   "Khá nhiều",
+   "Ít",
+   "Hoàn toàn không"
+  ],
+  "D": [
+   "Hài lòng",
+   "Khá hài lòng",
+   "Hơi bất mãn",
+   "Bất mãn"
+  ]
+ },
+ "groups": [
+  "Bạn có thể nói chuyện thoải mái với những người sau đây ở mức độ nào ?",
+  "Lúc gặp khó khăn, bạn có thể tin cậy những người sau đây ở mức độ nào?",
+  "Khi bạn trao đổi về các vấn đề của cá nhân mình, những người sau đây lắng nghe bạn ở mức độ nào?"
+ ],
+ "items": {
+  "A": [
+   "Có rất nhiều công việc phải làm",
+   "Không xử lý hết công việc trong thời gian hạn định",
+   "Phải làm việc chăm chỉ nhất có thể",
+   "Cần phải hết sức tập trung chú ý",
+   "Công việc khó cần phải có kiến thức và trình độ kỹ thuật cao",
+   "Trong thời gian làm việc, lúc nào cũng phải suy nghĩ về công việc",
+   "Là công việc phải hoạt động thể lực rất vất vả",
+   "Có thể làm việc theo tốc độ của bản thân",
+   "Có thể tự quyết định thứ tự và cách làm việc theo ý mình",
+   "Có thể phản ảnh ý kiến của bản thân về chính sách công việc của nơi làm việc",
+   "Kỹ năng và kiến thức của bản thân ít được sử dụng vào công việc",
+   "Trong bộ phận của tôi có sự bất đồng ý kiến",
+   "Bộ phận của tôi và bộ phận khác không hợp nhau lắm",
+   "Bầu không khí tại nơi làm việc của tôi thì thân thiện",
+   "Môi trường tại nơi làm việc của tôi (tiếng ồn, đèn chiếu sáng, nhiệt độ, thông khí v.v",
+   "Nội dung công việc khá phù hợp với bản thân",
+   "Là công việc đáng để làm"
+  ],
+  "B": [
+   "Hoạt bát, sôi nổi",
+   "Khỏe mạnh tràn trề",
+   "Tràn đầy sức sống",
+   "Cảm thấy tức giận",
+   "Bực bội trong lòng",
+   "Cáu gắt",
+   "Cực kỳ mệt mỏi",
+   "Kiệt sức",
+   "Uể oải",
+   "Cảm thấy căng thẳng",
+   "Bất an",
+   "Bồn chồn lo lắng không yên",
+   "U uất, chán nản",
+   "Làm gì cũng thấy phiền phức",
+   "Không thể tập trung vào việc gì",
+   "Tâm trạng phiền muộn",
+   "Không tập trung vào công việc được",
+   "Cảm thấy buồn bã",
+   "Chóng mặt",
+   "Đau nhức các khớp xương",
+   "Nặng đầu, đau đầu",
+   "Đau mỏi vai, cổ",
+   "Đau thắt lưng",
+   "Mỏi mắt",
+   "Tim đập nhanh và thở dốc",
+   "Có những vấn đề về dạ dày, đường ruột",
+   "Chán ăn",
+   "Bị táo bón và/hoặc tiêu chảy",
+   "Ngủ không ngon giấc"
+  ],
+  "C": [
+   "Cấp trên",
+   "Đồng nghiệp tại nơi làm việc",
+   "Vợ/chồng, gia đình, bạn bè v.v",
+   "Cấp trên",
+   "Đồng nghiệp tại nơi làm việc",
+   "Vợ/chồng, gia đình, bạn bè v.v",
+   "Cấp trên",
+   "Đồng nghiệp tại nơi làm việc",
+   "Vợ/chồng, gia đình, bạn bè v.v"
+  ],
+  "D": [
+   "Hài lòng với công việc",
+   "Hài lòng với cuộc sống gia đình"
+  ]
+ }
+}

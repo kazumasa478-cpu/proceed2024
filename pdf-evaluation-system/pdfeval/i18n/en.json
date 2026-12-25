@@ -1,0 +1,113 @@
+{
+ "lang": "en",
+ "name_ja": "英語",
+ "native": "English",
+ "rtl": false,
+ "source": "厚生労働省「外国語版の職業性ストレス簡易調査票等」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00022.html",
+ "render": "text",
+ "title": "The Brief Job Stress Questionnaire English version",
+ "instructions": {
+  "A": "Please answer the following questions concerning your job by circling the number that best fits your situation.",
+  "B": "Please answer the following questions concerning your health during the past month by circling the number that best fits your situation.",
+  "C": "Please answer the following questions concerning people around you by circling the number that best fits your situation.",
+  "D": "Please answer the following questions concerning satisfaction by circling the number that best fits your situation."
+ },
+ "options": {
+  "A": [
+   "Very much so",
+   "Moderately so",
+   "Somewhat",
+   "Not at all"
+  ],
+  "B": [
+   "Almost never",
+   "Sometimes",
+   "Often",
+   "Almost always"
+  ],
+  "C": [
+   "Extremely",
+   "Very much",
+   "Somewhat",
+   "Not at all"
+  ],
+  "D": [
+   "Satisfied",
+   "Somewhat satisfied",
+   "Somewhat dissatisfied",
+   "Dissatisfied"
+  ]
+ },
+ "groups": [
+  "How freely can you talk with the following people?",
+  "How reliable are the following people when you are troubled?",
+  "How well will the following people listen to you when you ask for advice on personal matters?"
+ ],
+ "items": {
+  "A": [
+   "I have an extremely large amount of work to do",
+   "I can't complete work in the required time",
+   "I have to work as hard as I can",
+   "I have to pay very careful attention",
+   "My job is difficult in that it requires a high level of knowledge and technical skill",
+   "I need to be constantly thinking about work throughout the working day",
+   "My job requires a lot of physical work",
+   "I can work at my own pace",
+   "I can choose how and in what order to do my work",
+   "I can reflect my opinions on workplace policy",
+   "My knowledge and skills are rarely used at work",
+   "There are differences of opinion within my department",
+   "My department does not get along well with other departments",
+   "The atmosphere in my workplace is friendly",
+   "My working environment is poor (e.g. noise, lighting, temperature, ventilation)",
+   "This job suits me well",
+   "My job is worth doing"
+  ],
+  "B": [
+   "I have been very active",
+   "I have been full of energy",
+   "I have been lively",
+   "I have felt angry",
+   "I have been inwardly annoyed or aggravated",
+   "I have felt irritable",
+   "I have felt extremely tired",
+   "I have felt exhausted",
+   "I have felt weary or listless",
+   "I have felt tense",
+   "I have felt worried or insecure",
+   "I have felt restless",
+   "I have been depressed",
+   "I have thought that doing anything was a hassle",
+   "I have been unable to concentrate",
+   "I have felt gloomy",
+   "I have been unable to handle work",
+   "I have felt sad",
+   "I have felt dizzy",
+   "I have experienced joint pains",
+   "I have experienced headaches",
+   "I have had a stiff neck and / or shoulders",
+   "I have had lower back pain",
+   "I have had eyestrain",
+   "I have experienced heart palpitations or shortness of breath",
+   "I have experienced stomach and / or intestine problems",
+   "I have lost my appetite",
+   "I have experienced diarrhea and / or constipation",
+   "I haven’t been able to sleep well"
+  ],
+  "C": [
+   "Superiors",
+   "Co-workers",
+   "Spouse, family, friends, etc.",
+   "Superiors",
+   "Co-workers",
+   "Spouse, family, friends, etc.",
+   "Superiors",
+   "Co-workers",
+   "Spouse, family, friends, etc."
+  ],
+  "D": [
+   "I am satisfied with my job",
+   "I am satisfied with my family life"
+  ]
+ }
+}
